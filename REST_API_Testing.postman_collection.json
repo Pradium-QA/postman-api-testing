@@ -1,0 +1,284 @@
+{
+	"info": {
+		"_postman_id": "4109f220-8991-4cfc-b3d8-26470c82cc46",
+		"name": "REST API Testing - Postman Echo",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "54340677",
+		"_collection_link": "https://k-pradium22-6539091.postman.co/workspace/Pradium-'s-Workspace~c8651ecd-2297-4f5f-84d5-0e781c3193dc/collection/54340677-4109f220-8991-4cfc-b3d8-26470c82cc46?action=share&source=collection_link&creator=54340677"
+	},
+	"item": [
+		{
+			"name": "GET - Basic Validation",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"status code is 200\", function(){",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"pm.test (\"respose time is below 1000ms\", function(){",
+							"    pm.expect(pm.response.responseTime).to.be.below(1000);",
+							"});",
+							"pm.test(\"repsonse is in json format\",function(){",
+							"    pm.response.to.be.json;",
+							"});",
+							"pm.test(\"Response contains URL property\", function(){",
+							"    const response = pm.response.json();",
+							"    pm.expect(response).to.have.property(\"url\");",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://postman-echo.com/get",
+					"protocol": "https",
+					"host": [
+						"postman-echo",
+						"com"
+					],
+					"path": [
+						"get"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET -Query parameters",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const response = pm.response.json();",
+							"pm.test(\"Status code is 200\",function(){",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Name parameter is correct\", function(){",
+							"    pm.expect(response.args.name).to.eql(\"pradium\");",
+							"});",
+							"pm.test(\"role parameter is correct\",function(){",
+							"    pm.expect(response.args.role).to.eql(\"QA Tester\");",
+							"});",
+							"pm.test(\"Experience parameter is correct\",function(){",
+							"    pm.expect(response.args.Experience).to.eql(\"1\");",
+							"});",
+							"pm.test(\"Country parameter is correct\",function(){",
+							"    pm.expect(response.args.Country).to.eql(\"India\");",
+							"});",
+							"pm.test(\"response is in JSON format\",function(){",
+							"    pm.response.to.be.json;",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://postman-echo.com/get?name=pradium&role=QA Tester&Experience=1&Country=India",
+					"protocol": "https",
+					"host": [
+						"postman-echo",
+						"com"
+					],
+					"path": [
+						"get"
+					],
+					"query": [
+						{
+							"key": "name",
+							"value": "pradium"
+						},
+						{
+							"key": "role",
+							"value": "QA Tester"
+						},
+						{
+							"key": "Experience",
+							"value": "1"
+						},
+						{
+							"key": "Country",
+							"value": "India"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET-Headers Validation",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const response = pm.response.json();",
+							"pm.test(\"status code is 200\", function(){",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"pm.test(\"Accept header is correct\", function(){",
+							"    pm.expect(response.headers.accept).to.eql(\"application/json\");",
+							"});",
+							"pm.test(\"Tester name is correct\", function(){",
+							"    pm.expect(response.headers[\"x-tester-name\"]).to.eql(\"Pradium\");",
+							"});",
+							"pm.test(\"Request ID is correct\", function(){",
+							"    pm.expect(response.headers[\"x-qa-request-id\"]).to.eql(\"QA-001\");",
+							"});",
+							"pm.test(\"Content-type is correct\", function(){",
+							"    pm.expect(pm.response.headers.get(\"Content-type\")).to.include(\"application/json\");",
+							"});",
+							"pm.test(\"Response time is below 1000 ms\", function(){",
+							"    pm.expect(pm.response.responseTime).to.be.below(1000);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "X-Tester-Name",
+						"value": "Pradium",
+						"type": "text"
+					},
+					{
+						"key": "X-QA-Request-ID",
+						"value": "QA-001",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://postman-echo.com/get",
+					"protocol": "https",
+					"host": [
+						"postman-echo",
+						"com"
+					],
+					"path": [
+						"get"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "POST - JSON Body Validation",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const response = pm.response.json();",
+							"",
+							"// TC_017 - Verify status code",
+							"pm.test(\"Status code is 200\", function(){",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"// TC_018 - Verify name",
+							"pm.test(\"Name is correct\", function(){",
+							"    pm.expect(response.data.name).to.eql(\"pradium\");",
+							"});",
+							"",
+							"// TC_019 - Verify role",
+							"pm.test(\"Role is correct\", function(){",
+							"    pm.expect(response.data.role).to.eql(\"qa tester\");",
+							"});",
+							"",
+							"// TC_020 - Verify experience",
+							"pm.test(\"Experience is correct\", function(){",
+							"    pm.expect(response.data.experience).to.eql(1);",
+							"});",
+							"",
+							"// TC_021 - Verify country",
+							"pm.test(\"Country is correct\", function(){",
+							"    pm.expect(response.data.country).to.eql(\"India\");",
+							"});",
+							"",
+							"// TC_022 - Verify email",
+							"pm.test(\"Email is correct\", function(){",
+							"    pm.expect(response.data.email).to.eql(\"Prad@example.com\");",
+							"});",
+							"",
+							"// TC_023 - Verify active status",
+							"pm.test(\"Active status is true\", function(){",
+							"    pm.expect(response.data.isActive).to.eql(true);",
+							"});",
+							"",
+							"// TC_024 - Verify experience data type",
+							"pm.test(\"Experience is a number\", function(){",
+							"    pm.expect(response.data.experience).to.be.a(\"number\");",
+							"});",
+							"",
+							"// TC_025 - Verify active status data type",
+							"pm.test(\"Active status is a boolean\", function(){",
+							"    pm.expect(response.data.isActive).to.be.a(\"boolean\");",
+							"});",
+							"",
+							"// TC_026 - Verify response time",
+							"pm.test(\"Response time is below 1000 ms\", function(){",
+							"    pm.expect(pm.response.responseTime).to.be.below(1000);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"name\":\"pradium\",\n\"role\":\"qa tester\",\n\"experience\":1,\n\"country\":\"India\",\n\"email\":\"Prad@example.com\",\n\"isActive\":true}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://postman-echo.com/post",
+					"protocol": "https",
+					"host": [
+						"postman-echo",
+						"com"
+					],
+					"path": [
+						"post"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

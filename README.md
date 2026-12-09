@@ -57,14 +57,14 @@ response accuracy and business logic.
 ## Project Progress
 
 - [x] GitHub repository setup
-- [ ] API fundamentals and revision
-- [ ] Postman collection creation
-- [ ] CRUD operations
+- [x] API fundamentals and revision
+- [x] Postman collection creation
+- [ ] CRUD operations (GET and POST completed)
 - [ ] Authentication testing
-- [ ] Automated assertions
+- [x] Automated assertions
 - [ ] JSON schema validation
 - [ ] API chaining
-- [ ] Negative API testing
+- [ ] Negative API testing (assertion testing completed)
 - [ ] Data-driven testing
 - [ ] Newman CLI integration
 - [ ] Automated report generation
@@ -79,6 +79,55 @@ response accuracy and business logic.
 - Positive and negative test scenarios
 - Newman execution reports
 - Automated regression suite
+  
+## Day 02 – API Testing Progress (09 December 2026)
+
+### Completed Activities
+
+- GET request validation with query parameters.
+- Request and response header validation.
+- Custom HTTP header validation.
+- POST requests with JSON payloads.
+- JSON response body and data type validation.
+- JavaScript assertion debugging.
+- Intentional assertion failure and invalid data type testing.
+- Automated collection execution using Postman Collection Runner.
+
+### Test Execution Summary
+
+| API Request | Total Tests | Passed | Failed |
+|---|---:|---:|---:|
+| GET – Basic Validation | 4 | 4 | 0 |
+| GET – Query Parameters | 6 | 6 | 0 |
+| GET – Headers Validation | 6 | 6 | 0 |
+| POST – JSON Body Validation | 10 | 10 | 0 |
+| **Total** | **26** | **26** | **0** |
+
+### Execution Metrics
+
+- **Pass Rate:** 100%
+- **Average Response Time:** 294 ms
+- **Total Execution Duration:** 1.710 seconds
+- **Iterations:** 1
+- **Skipped Tests:** 0
+
+### Technical Skills Practised
+
+- HTTP methods: GET and POST
+- JSON payloads and response parsing
+- JavaScript and Chai assertions
+- Status code and response time validation
+- HTTP header validation
+- JSON property and data type validation
+- Automated API regression testing
+- GitHub version control and test evidence management
+
+### Next Steps
+
+- PUT, PATCH and DELETE requests.
+- Environment and collection variables.
+- API authentication and authorization.
+- Newman CLI execution and automated reporting.
 
 ## Project Status
 

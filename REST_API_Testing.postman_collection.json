@@ -4,7 +4,7 @@
 		"name": "REST API Testing - Postman Echo",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "54340677",
-		"_collection_link": "https://k-pradium22-6539091.postman.co/workspace/Pradium-'s-Workspace~c8651ecd-2297-4f5f-84d5-0e781c3193dc/collection/54340677-4109f220-8991-4cfc-b3d8-26470c82cc46?action=share&source=collection_link&creator=54340677"
+		"_collection_link": "https://k-pradium22-6539091.postman.co/workspace/c8651ecd-2297-4f5f-84d5-0e781c3193dc/collection/54340677-4109f220-8991-4cfc-b3d8-26470c82cc46?action=share&source=collection_link&creator=54340677"
 	},
 	"item": [
 		{
@@ -41,11 +41,9 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "https://postman-echo.com/get",
-					"protocol": "https",
+					"raw": "{{base_url}}/get",
 					"host": [
-						"postman-echo",
-						"com"
+						"{{base_url}}"
 					],
 					"path": [
 						"get"
@@ -92,11 +90,9 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "https://postman-echo.com/get?name=pradium&role=QA Tester&Experience=1&Country=India",
-					"protocol": "https",
+					"raw": "{{base_url}}/get?name=pradium&role=QA Tester&Experience=1&Country=India",
 					"host": [
-						"postman-echo",
-						"com"
+						"{{base_url}}"
 					],
 					"path": [
 						"get"
@@ -131,14 +127,17 @@
 					"script": {
 						"exec": [
 							"const response = pm.response.json();",
-							"pm.test(\"status code is 200\", function(){",
-							"    pm.response.to.have.status(200);",
+							"pm.test(\"Status code matches expected value\", function(){",
+							"    const expectedStatus = Number(pm.collectionVariables.get(\"expected_status\"));",
+							"    pm.response.to.have.status(expectedStatus);",
 							"});",
+							"",
 							"pm.test(\"Accept header is correct\", function(){",
 							"    pm.expect(response.headers.accept).to.eql(\"application/json\");",
 							"});",
 							"pm.test(\"Tester name is correct\", function(){",
-							"    pm.expect(response.headers[\"x-tester-name\"]).to.eql(\"Pradium\");",
+							"    const expectedName = pm.collectionVariables.get(\"tester_name\");",
+							"    pm.expect(response.headers[\"x-tester-name\"]).to.eql(expectedName);",
 							"});",
 							"pm.test(\"Request ID is correct\", function(){",
 							"    pm.expect(response.headers[\"x-qa-request-id\"]).to.eql(\"QA-001\");",
@@ -148,7 +147,11 @@
 							"});",
 							"pm.test(\"Response time is below 1000 ms\", function(){",
 							"    pm.expect(pm.response.responseTime).to.be.below(1000);",
-							"});"
+							"});",
+							"",
+							"",
+							"",
+							""
 						],
 						"type": "text/javascript",
 						"packages": {},
@@ -166,7 +169,7 @@
 					},
 					{
 						"key": "X-Tester-Name",
-						"value": "Pradium",
+						"value": "{{tester_name}}",
 						"type": "text"
 					},
 					{
@@ -176,11 +179,9 @@
 					}
 				],
 				"url": {
-					"raw": "https://postman-echo.com/get",
-					"protocol": "https",
+					"raw": "{{base_url}}/get",
 					"host": [
-						"postman-echo",
-						"com"
+						"{{base_url}}"
 					],
 					"path": [
 						"get"
@@ -267,11 +268,9 @@
 					}
 				},
 				"url": {
-					"raw": "https://postman-echo.com/post",
-					"protocol": "https",
+					"raw": "{{base_url}}/post",
 					"host": [
-						"postman-echo",
-						"com"
+						"{{base_url}}"
 					],
 					"path": [
 						"post"
@@ -279,6 +278,243 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "PUT - Complete Update Validation",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const response = pm.response.json();",
+							"pm.test(\"updated experience is correct\", function(){",
+							"    pm.expect(response.data.experience).to.eql(2);",
+							"})",
+							"pm.test(\"updated email is correct\", function () {",
+							"    pm.expect(response.data.email).to.eql(\"Pradium@emample.com\"); ",
+							"})  ",
+							"pm.test(\"Updated role os correct\", function(){",
+							"    pm.expect(response.data.role).to.eql(\"QA Automation Engineer\")",
+							"});",
+							"pm.test(\"Updated country is correct\", function (){",
+							"    const expectedCountry = pm.environment.get(\"country\"); ",
+							"    pm.expect(response.data.country).to.eql(expectedCountry);",
+							"});",
+							"pm.test(\"Candidate name is correct\", function(){",
+							"    pm.expect(response.data.name).to.eql(\"Pradium\");",
+							"});",
+							"pm.test(\"Response matches request body\", function(){",
+							"    const resolvedBody = pm.variables.replaceIn(pm.request.body.raw);",
+							"    const requestBody = JSON.parse(resolvedBody);",
+							"    pm.expect(response.data).to.eql(requestBody);",
+							"});",
+							"    pm.test(\"ID and experience are numbers\", function(){",
+							"        pm.expect(response.data.id).to.be.a('number');",
+							"        pm.expect(response.data.experience).to.be.a('number');",
+							"    });",
+							"    pm.test(\"Response time is below 1000ms\", function(){",
+							"        pm.expect(pm.response.responseTime).to.be.below(1000)",
+							"    });",
+							"//TC_045-Verify staus code is 200",
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"}); ",
+							"// TC_046 - Verify candidate ID",
+							"pm.test(\"Candidate ID is correct\", function(){",
+							"    const expectId = Number(pm.environment.get(\"candidate_id\"));",
+							"    pm.expect(response.data.id).to.eql(expectId);",
+							"});",
+							"//Store response data in environment variable",
+							"pm.environment.set(\"returned_id\",response.data.id);",
+							"pm.environment.set(\"returned_role\", response.data.role);",
+							"pm.environment.set(\"returned_experience\", response.data.experience);;",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"id\": {{candidate_id}},\n\"name\": \"Pradium\",\n\"role\": \"QA Automation Engineer\",\n\"experience\": 2,\n\"country\": \"{{country}}\",\n\"email\":\"Pradium@emample.com\",\n\"isActive\": true\n}\n\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/put",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"put"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PATCH - Partial Update Validation",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const response = pm.response.json();",
+							"",
+							"pm.test(\"Updated role is correct\", function(){",
+							"    pm.expect(response.data.role).to.eql(\"Senior QA Enginerr\");",
+							"});",
+							"pm.test(\"Updated experience is correct\", function () {",
+							"    pm.expect(response.data.experience).to.eql(3);",
+							"});",
+							"pm.test(\"Status code is 200\", function(){",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"pm.test(\"Response matches request body\", function(){",
+							"    const requestBody = JSON.parse(pm.request.body.raw);",
+							"    pm.expect(response.data).to.eql(requestBody);",
+							"});",
+							"pm.test(\"Response contains exactly two fields\", function(){",
+							"    pm.expect(Object.keys(response.data).length).to.eql(2);",
+							"});",
+							"pm.test(\"Response time is below 1000 ms\", function(){",
+							"    pm.expect(pm.response.responseTime).to.be.below(1000);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"role\": \"Senior QA Enginerr\",\n\"experience\" : 3\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/patch",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"patch"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "DELETE - Resource Validation",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const response = pm.response.json();",
+							"//tc-041 starus code should be 200",
+							"pm.test(\"Status code is 200\", function () { ",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"//tc-042 response should have id as 101",
+							"pm.test(\"Candidate ID is correct\",function(){",
+							"    //edite is this line to match the candidate id from the environment variable    ",
+							"    const expectId = pm.environment.get(\"candidate_id\");",
+							"    pm.expect(response.args.id).to.eql(expectId);",
+							"});",
+							"//tc- 043- json response validation",
+							"pm.test(\"Response is in JSon format\", function(){",
+							"    pm.response.to.be.json;",
+							"});",
+							"// TC_044 - Response time validation",
+							"pm.test(\"Response time is below 1000 ms\", function(){",
+							"    pm.expect(pm.response.responseTime).to.be.below(1000);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/delete?id={{candidate_id}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"delete"
+					],
+					"query": [
+						{
+							"key": "id",
+							"value": "{{candidate_id}}",
+							"description": "Candidate ID"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "tester_name",
+			"value": ""
+		},
+		{
+			"key": "expected_status",
+			"value": ""
+		},
+		{
+			"key": "project_name",
+			"value": ""
+		},
+		{
+			"value": ""
 		}
 	]
 }

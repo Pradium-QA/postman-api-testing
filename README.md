@@ -56,21 +56,25 @@ response accuracy and business logic.
 
 ## Project Progress
 
-- [x] GitHub repository setup
+- -[x] GitHub repository setup
 - [x] API fundamentals and revision
 - [x] Postman collection creation
-- [ ] CRUD operations (GET and POST completed)
-- [ ] Authentication testing
+- [x] CRUD request methods (Postman Echo)
 - [x] Automated assertions
+- [x] Environment variables
+- [x] Collection variables
+- [x] Dynamic payload validation
+- [x] Variable scope and precedence
+- [ ] Stateful CRUD testing
+- [ ] Authentication testing
 - [ ] JSON schema validation
 - [ ] API chaining
-- [ ] Negative API testing (assertion testing completed)
+- [ ] Negative API testing
 - [ ] Data-driven testing
 - [ ] Newman CLI integration
 - [ ] Automated report generation
 - [ ] CI/CD integration
-- [ ] Final regression execution
-
+- [ ] Final project regression execution
 ## Expected Deliverables
 
 - 30-50 documented API test cases
@@ -128,6 +132,80 @@ response accuracy and business logic.
 - Environment and collection variables.
 - API authentication and authorization.
 - Newman CLI execution and automated reporting.
+
+## Day 03 and Day 04 – API Testing Progress (10–11 December 2026)
+
+### Completed Activities
+
+- PUT and PATCH request validation.
+- DELETE request validation.
+- CRUD operations and idempotency concepts.
+- Dynamic request and response payload comparison.
+- JSON property count and data type validation.
+- Environment and collection variables.
+- Variable-based URLs, headers and JSON bodies.
+- Dynamic status code and response time validation.
+- Automatic storage of API response values.
+- Variable scope and precedence.
+- Postman Console debugging.
+- Regression testing after automation refactoring.
+
+### Test Execution Summary
+
+| API Request | Total | Passed | Failed |
+|---|---:|---:|---:|
+| GET - Basic Validation | 4 | 4 | 0 |
+| GET - Query Parameters | 6 | 6 | 0 |
+| GET - Headers Validation | 6 | 6 | 0 |
+| POST - JSON Body Validation | 10 | 10 | 0 |
+| PUT - Complete Update Validation | 10 | 10 | 0 |
+| PATCH - Partial Update Validation | 6 | 6 | 0 |
+| DELETE - Resource Validation | 4 | 4 | 0 |
+| **Total** | **46** | **46** | **0** |
+
+### Execution Metrics
+
+- Pass Rate: 100%
+- Average Response Time: 266 ms
+- Total Execution Duration: 2.629 seconds
+- Environment: Postman Echo-QA Environment
+- Iterations: 1
+- Skipped Tests: 0
+
+### Technical Skills Practised
+
+- Environment and collection variable management
+- Dynamic API assertions
+- JSON parsing and variable substitution
+- JavaScript debugging
+- Automated regression testing
+- API request parameterization
+- GitHub version control
+
+### How to Execute
+
+1. Import the Postman collection JSON.
+2. Import the QA environment JSON.
+3. Select the QA environment.
+4. Verify that the required variable values are populated.
+5. Open Collection Runner.
+6. Select all seven requests and execute one iteration.
+
+### Project Scope
+
+Postman Echo is used to practise HTTP methods and automated
+response validation. Actual database CRUD operations will
+be tested separately using a stateful REST API.
+
+### Next Steps
+
+- Authentication and authorization
+- JSON schema validation
+- API chaining
+- Data-driven testing
+- Newman CLI integration
+- CI/CD integration
+
 
 ## Project Status
 

@@ -56,25 +56,33 @@ response accuracy and business logic.
 
 ## Project Progress
 
-- -[x] GitHub repository setup
-- [x] API fundamentals and revision
+- [x] GitHub repository setup
+- [x] API fundamentals
 - [x] Postman collection creation
-- [x] CRUD request methods (Postman Echo)
+- [x] HTTP methods and CRUD concepts
 - [x] Automated assertions
+- [x] Dynamic payload validation
 - [x] Environment variables
 - [x] Collection variables
-- [x] Dynamic payload validation
 - [x] Variable scope and precedence
-- [ ] Stateful CRUD testing
-- [ ] Authentication testing
-- [ ] JSON schema validation
-- [ ] API chaining
-- [ ] Negative API testing
-- [ ] Data-driven testing
-- [ ] Newman CLI integration
-- [ ] Automated report generation
-- [ ] CI/CD integration
-- [ ] Final project regression execution
+- [x] Authentication and Authorization concepts
+- [x] Basic Authentication testing
+- [x] Negative authentication testing
+- [x] API Key transmission validation
+- [x] Bearer Token transmission validation
+- [ ] JSON Schema Validation
+- [ ] Advanced Negative API Testing
+- [ ] Boundary Value Testing
+- [ ] Pre-request Scripts
+- [ ] API Chaining
+- [ ] Data-Driven Testing
+- [ ] Stateful CRUD Testing
+- [ ] Token Lifecycle and Authorization Testing
+- [ ] Newman CLI Integration
+- [ ] Automated HTML Report Generation
+- [ ] CI/CD Integration
+- [ ] Final Project Regression Execution
+
 ## Expected Deliverables
 
 - 30-50 documented API test cases
@@ -205,6 +213,99 @@ be tested separately using a stateful REST API.
 - Data-driven testing
 - Newman CLI integration
 - CI/CD integration
+
+## Day 05 – API Authentication Testing (15 December 2026)
+
+### Completed Activities
+
+- Authentication and Authorization concepts.
+- Basic Authentication using valid credentials.
+- Negative testing using invalid and missing credentials.
+- WWW-Authenticate response header validation.
+- API Key configuration and transmission validation.
+- Bearer Token configuration and transmission validation.
+- Authorization header and Bearer prefix validation.
+- Dynamic credential validation using environment variables.
+- Dynamic status code and response time validation.
+- Collection restructuring into separate testing folders.
+- JavaScript debugging and error resolution.
+- Full collection regression testing.
+
+### Authentication Test Execution Summary
+
+| Test Scenario | Expected Status | Total | Passed | Failed |
+|---|---:|---:|---:|---:|
+| Basic Auth - Valid Credentials | 200 | 5 | 5 | 0 |
+| Basic Auth - Invalid Credentials | 401 | 3 | 3 | 0 |
+| Basic Auth - Missing Credentials | 401 | 3 | 3 | 0 |
+| API Key Validation | 200 | 5 | 5 | 0 |
+| Bearer Token Validation | 200 | 5 | 5 | 0 |
+| **Total** | | **21** | **21** | **0** |
+
+### Overall Regression Results
+
+| Testing Folder | Requests | Total Tests | Passed | Failed |
+|---|---:|---:|---:|---:|
+| HTTP Method & Validation | 7 | 46 | 46 | 0 |
+| Authentication Testing | 5 | 21 | 21 | 0 |
+| **Total** | **12** | **67** | **67** | **0** |
+
+### Execution Metrics
+
+- Total API Requests: 12
+- Total Automated Tests: 67
+- Passed: 67
+- Failed: 0
+- Skipped: 0
+- Pass Rate: 100%
+- Average Response Time: 278 ms
+- Execution Duration: 4.087 seconds
+- Environment: Postman Echo-QA Environment
+- Iterations: 1
+
+### Technical Skills Acquired
+
+- Positive and negative authentication testing
+- Authentication challenge header validation
+- JavaScript startsWith() function
+- String concatenation
+- Negative assertions
+- Dynamic header validation
+- Variable scope troubleshooting
+- ReferenceError and AssertionError debugging
+- NaN error investigation
+- Regression failure analysis
+
+### Regression Defect Resolution
+
+- Identified three API Key validation failures during the initial regression.
+- Corrected the request configuration and repeated the regression.
+- Successfully achieved 67/67 passing tests.
+
+### Testing Scope
+
+Basic Authentication was verified using a protected endpoint.
+API Key and Bearer Token exercises validated credential
+transmission through echoed request headers.
+
+Actual token validity, expiration, API Key enforcement and
+permission-based authorization will be tested separately.
+
+### Execution Evidence
+
+[Day 05 Regression Results](screenshots/Day_05_Execution_Results.png)
+
+### Next Steps
+
+- JSON Schema Validation
+- Advanced Negative API Testing
+- Boundary Value Testing
+- Pre-request Scripts
+- API Chaining
+- Data-Driven Testing
+- Stateful REST API Testing
+- Newman CLI
+- CI/CD Integration
 
 
 ## Project Status

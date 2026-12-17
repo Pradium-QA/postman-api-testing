@@ -70,18 +70,20 @@ response accuracy and business logic.
 - [x] Negative authentication testing
 - [x] API Key transmission validation
 - [x] Bearer Token transmission validation
-- [ ] JSON Schema Validation
-- [ ] Advanced Negative API Testing
-- [ ] Boundary Value Testing
+- [x] JSON Schema Validation
+- [x] Array Schema Validation
+- [x] Negative API Testing
+- [x] Boundary Value Analysis (BVA)
+- [x] Equivalence Partitioning (EP)
+- [x] Error Response Validation
+- [x] Regression Testing
 - [ ] Pre-request Scripts
+- [ ] Dynamic Test Data Generation
 - [ ] API Chaining
 - [ ] Data-Driven Testing
-- [ ] Stateful CRUD Testing
-- [ ] Token Lifecycle and Authorization Testing
 - [ ] Newman CLI Integration
-- [ ] Automated HTML Report Generation
+- [ ] HTML Execution Reports
 - [ ] CI/CD Integration
-- [ ] Final Project Regression Execution
 
 ## Expected Deliverables
 
@@ -307,6 +309,92 @@ permission-based authorization will be tested separately.
 - Newman CLI
 - CI/CD Integration
 
+## Day 6 – JSON Schema Validation
+
+Implemented automated JSON schema validation to verify API response structure, data integrity and mandatory fields.
+
+### Topics Covered
+
+- JSON object schema validation
+- Mandatory field validation using `required`
+- Data type validation
+- Additional property restriction
+- Minimum and maximum value validation
+- String length validation
+- Array schema validation
+- Array size and unique item validation
+
+### Validation Scenarios
+
+| Scenario | Validation |
+|---|---|
+| Mandatory fields | required |
+| Data types | type |
+| Unexpected fields | additionalProperties |
+| Numeric boundaries | minimum and maximum |
+| String length | minLength and maxLength |
+| Array size | minItems and maxItems |
+| Duplicate elements | uniqueItems |
+| Array element types | items |
+
+### Learning Outcome
+
+Developed reusable JSON schema assertions and verified that invalid response structures are detected automatically.
+
+## Day 7 – Negative API Testing and Test Design Techniques
+
+Implemented negative API testing using the Open-Meteo Weather API to validate input handling and error responses.
+
+### Topics Covered
+
+- Positive and negative API testing
+- Missing and empty parameter validation
+- Invalid data type validation
+- Boundary Value Analysis (BVA)
+- Equivalence Partitioning (EP)
+- Error response validation
+- Partial error message matching
+- Query parameter extraction
+- Range-based assertions
+- Regression testing
+
+### Boundary Value Analysis
+
+| Latitude | Scenario | Expected Status | Result |
+|---|---|---|---|
+| 90 | Maximum valid boundary | 200 | Passed |
+| 91 | Above maximum boundary | 400 | Passed |
+| -90 | Minimum valid boundary | 200 | Passed |
+| -91 | Below minimum boundary | 400 | Passed |
+
+### Equivalence Partitioning
+
+| Latitude | Partition | Expected Status | Result |
+|---|---|---|---|
+| 45 | Valid partition | 200 | Passed |
+| 150 | Invalid upper partition | 400 | Passed |
+| -150 | Invalid lower partition | 400 | Passed |
+
+### JavaScript Assertions Implemented
+
+| Assertion | Purpose |
+|---|---|
+| .to.eql() | Exact value validation |
+| .to.include() | Partial message validation |
+| .to.be.within() | Inclusive range validation |
+| .to.be.above() | Upper partition validation |
+| .to.be.below() | Lower partition validation |
+| .to.not.be.empty | Non-empty value validation |
+
+### Learning Outcome
+
+Applied software testing techniques to real API requests, validated expected error responses and investigated unexpected server errors.
+
+### Regression Execution
+
+Executed collection regression testing covering HTTP methods, authentication, JSON schema validation and negative API testing.
+
+![Day 7 Execution Results](screenshots/Day_07_Execution_Results.png)
 
 ## Project Status
 

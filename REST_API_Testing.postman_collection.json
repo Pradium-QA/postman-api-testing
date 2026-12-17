@@ -793,6 +793,315 @@
 					"response": []
 				}
 			]
+		},
+		{
+			"name": "JSON Schema Validation",
+			"item": [
+				{
+					"name": "POST- Basic Schema Validation",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const schema={",
+									"    type :\"object\",",
+									"    properties: {",
+									"    data: {",
+									"            type: \"object\",",
+									"            properties:{",
+									"                id: { type:\"integer\"},",
+									"                name: { type: \"string\" },",
+									"                role: { type: \"string\" },",
+									"                experience: { type: \"number\"},",
+									"                isActive: { type: \"boolean\" }",
+									"            }",
+									"            }",
+									"    }",
+									"}",
+									"pm.test(\"Response mathces JSON schema\", function(){",
+									"    pm.response.to.have.jsonSchema(schema);",
+									"});",
+									"const requiredSchema = {",
+									"    type:\"object\",",
+									"    required: [\"data\"],",
+									"    properties:{",
+									"        data:{",
+									"            type:\"object\",",
+									"            required:[\"id\",\"name\",\"role\",\"experience\",\"isActive\"]",
+									"        }",
+									"    }",
+									"};",
+									"pm.test(\"All Mandatory properties are present)\",function(){",
+									"    pm.response.to.have.jsonSchema(requiredSchema);",
+									"});",
+									"const strictSchema = {",
+									"    type:\"object\",",
+									"    required:[\"data\"],",
+									"    properties:{",
+									"        data:{",
+									"            type:\"object\",",
+									"            properties:{",
+									"                id:{type:\"integer\"},",
+									"                name:{type:\"string\"},",
+									"                role:{type:\"string\"},",
+									"                experience: { type: \"number\" },",
+									"                isActive:{type:\"boolean\"}",
+									"            },",
+									"            additionalProperties: false",
+									"        }",
+									"    }",
+									"};",
+									"pm.test(\"no unexpected properties in response data\", function(){",
+									"    pm.response.to.have.jsonSchema(strictSchema);",
+									"});",
+									"const numericSchema={",
+									"    type:\"object\",",
+									"    required:[\"data\"],",
+									"    properties:{",
+									"        data:{",
+									"            type:\"object\",",
+									"            required:[\"experience\"],",
+									"            properties:{",
+									"                experience:{",
+									"                    type:\"number\",",
+									"                    minimum:0,",
+									"                    maximum:40",
+									"                }",
+									"            }",
+									"        }",
+									"    }",
+									"};",
+									"pm.test(\"Experience is within the valid range\", function(){",
+									"    pm.response.to.have.jsonSchema(numericSchema);",
+									"",
+									"});",
+									"const stringSchema ={",
+									"    type:\"object\",",
+									"    required:[\"data\"],",
+									"    properties:{",
+									"        data:{",
+									"            type:\"object\",",
+									"            required:[\"name\"],",
+									"            properties:{",
+									"                name:{",
+									"                    type:\"string\",",
+									"                    minLength:3,",
+									"                    maxLength:20",
+									"                ",
+									"                }",
+									"            }",
+									"        }",
+									"    }",
+									"};",
+									"pm.test(\"Name Length is within the valid range\", function(){",
+									"    pm.response.to.have.jsonSchema(stringSchema);",
+									"});",
+									"",
+									"",
+									"",
+									"",
+									"",
+									"",
+									"",
+									"",
+									"",
+									"",
+									"",
+									"",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\"id\": 101,\n\"name\": \"Pradium\",\n\"role\":\"QA Tester\",\n\"experience\":2,\n\"isActive\": true\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/post",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"post"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "POST - Array Schema Validation",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const arraySchema={",
+									"    type:\"object\",",
+									"    required:[\"data\"],",
+									"    properties:{",
+									"        data:{",
+									"            type:\"object\",",
+									"            required:[\"skills\"],",
+									"            properties:{",
+									"                skills:{",
+									"                    type:\"array\",",
+									"                    items:{",
+									"                        type:\"string\"",
+									"                    }",
+									"                }",
+									"            }",
+									"        }",
+									"    }",
+									"};",
+									"pm.test(\"Skills array contains val;id string elements\",function(){",
+									"    pm.response.to.have.jsonSchema(arraySchema);",
+									"});",
+									"const arrayLengthSchema = {",
+									"    type: \"object\",",
+									"    required: [\"data\"],",
+									"    properties: {",
+									"        data: {",
+									"            type: \"object\",",
+									"            required: [\"skills\"],",
+									"            properties: {",
+									"                skills: {",
+									"                    type: \"array\",",
+									"                    minItems: 1,",
+									"                    maxItems: 5",
+									"                }",
+									"            }",
+									"        }",
+									"    }",
+									"};",
+									"",
+									"pm.test(\"Skills array length is within the valid range\", function () {",
+									"    pm.response.to.have.jsonSchema(arrayLengthSchema);",
+									"});",
+									"",
+									"const uniqueSchema = {",
+									"    type: \"object\",",
+									"    required: [\"data\"],",
+									"    properties: {",
+									"        data: {",
+									"            type: \"object\",",
+									"            required: [\"skills\"],",
+									"            properties: {",
+									"                skills: {",
+									"                    type: \"array\",",
+									"                   uniqueItems:true",
+									"                }",
+									"            }",
+									"        }",
+									"    }",
+									"};",
+									"",
+									"pm.test(\"Skills array contains no duplicate\", function () {",
+									"    pm.response.to.have.jsonSchema(uniqueSchema);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"id\": 101,\n\"name\":\"Pradium\",\n\"skills\": [\"Postman\", \"SQL\", \"Python\", \"Selenium\" ]\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/post",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"post"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Negative Api Testing",
+			"item": [
+				{
+					"name": "GET - Valid Parameters",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Valid forecast parameters return 200\", function(){",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"const response = pm.response.json();",
+									"pm.test(\"Temperature is a number\",function(){",
+									"    pm.expect(response.current.temperature_2m).to.be.a(\"Number\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{validation_base_url}}/v1/forecast?latitude=23.25&longitude=77.41&current=temperature_2m",
+							"host": [
+								"{{validation_base_url}}"
+							],
+							"path": [
+								"v1",
+								"forecast"
+							],
+							"query": [
+								{
+									"key": "latitude",
+									"value": "23.25"
+								},
+								{
+									"key": "longitude",
+									"value": "77.41"
+								},
+								{
+									"key": "current",
+									"value": "temperature_2m"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
 		}
 	],
 	"event": [

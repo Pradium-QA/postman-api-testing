@@ -396,6 +396,60 @@ Executed collection regression testing covering HTTP methods, authentication, JS
 
 ![Day 7 Execution Results](screenshots/Day_07_Execution_Results.png)
 
+## Advanced API Testing & Restful Booker API Testing
+
+This section covers advanced API testing concepts and practical implementation using Postman.
+
+### Pre-request Scripts & Dynamic Data
+- Writing JavaScript pre-request scripts.
+- Generating dynamic test data.
+- Using variables to store and reuse generated values.
+- Dynamic JSON body generation.
+- Working with random numbers and timestamps.
+
+### API Chaining
+- Extracting data from API responses.
+- Passing data between dependent requests.
+- Using environment variables.
+- Managing variables with `pm.environment.set()`, `pm.environment.get()` and `pm.environment.unset()`.
+- Conditional request execution and cleanup.
+
+### Data-Driven Testing
+- CSV-based data-driven testing.
+- JSON-based data-driven testing.
+- Multiple iterations using Collection Runner.
+- Input validation and expected status-code verification.
+
+### Restful Booker API Testing
+- API health checks.
+- Retrieving booking IDs and booking details.
+- Creating bookings using POST.
+- Updating complete resources using PUT.
+- Updating selected fields using PATCH.
+- Deleting bookings using DELETE.
+- Basic Authentication and token generation.
+- Negative testing and invalid payload validation.
+
+### API Validation & Regression Testing
+- JavaScript assertions in Postman.
+- Status-code validation.
+- JSON response structure and data-type validation.
+- Dynamic booking ID extraction.
+- Verifying updates through GET requests.
+- Collection Runner execution and regression testing.
+
+### Tools & Technologies
+- Postman
+- JavaScript
+- REST APIs
+- JSON and CSV
+- Environment Variables
+- Collection Runner
+- Restful Booker API
+
+### Learning Outcome
+Gained practical experience in advanced API testing, dynamic test data generation, request chaining, data-driven execution, CRUD operations, authentication, response validation and regression testing.
+
 ## Project Status
 
 In Progress - December 2026

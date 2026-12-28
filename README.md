@@ -450,6 +450,33 @@ This section covers advanced API testing concepts and practical implementation u
 ### Learning Outcome
 Gained practical experience in advanced API testing, dynamic test data generation, request chaining, data-driven execution, CRUD operations, authentication, response validation and regression testing.
 
+### Stateful API Testing – Advanced CRUD & Regression
+
+Extended the Restful Booker API testing project with complete booking lifecycle validation and automated regression testing.
+
+**Topics Covered**
+
+- API health check validation.
+- Dynamic booking creation using POST.
+- Booking ID extraction and environment variable management.
+- Retrieving booking details using GET.
+- Complete resource updates using PUT.
+- Partial resource updates using PATCH.
+- Basic Authentication configuration.
+- Response status, JSON structure and data type assertions.
+- Verification of updated booking data through subsequent GET requests.
+- Collection organization and end-to-end regression execution.
+
+**Final Regression Result**
+
+- Day 12 collection execution completed successfully.
+- All requests passed in the final regression run.
+- POST, GET, PUT and PATCH workflows verified.
+
+**Learning Outcome**
+
+Practised stateful REST API testing, dynamic resource identification, full and partial updates, response validation, persistence verification and collection-based regression testing.
+
 ## Project Status
 
 In Progress - December 2026

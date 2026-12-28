@@ -77,10 +77,10 @@ response accuracy and business logic.
 - [x] Equivalence Partitioning (EP)
 - [x] Error Response Validation
 - [x] Regression Testing
-- [ ] Pre-request Scripts
-- [ ] Dynamic Test Data Generation
-- [ ] API Chaining
-- [ ] Data-Driven Testing
+- [x] Pre-request Scripts
+- [x] Dynamic Test Data Generation
+- [x] API Chaining
+- [x] Data-Driven Testing
 - [ ] Newman CLI Integration
 - [ ] HTML Execution Reports
 - [ ] CI/CD Integration

@@ -1,0 +1,415 @@
+{
+	"info": {
+		"_postman_id": "9bd819ee-7804-43df-abfb-0b90382fd0b4",
+		"name": "Day 12 – Restart: Restful Booker API Testing",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "54340677",
+		"_collection_link": "https://k-pradium22-6539091.postman.co/workspace/Pradium-'s-Workspace~c8651ecd-2297-4f5f-84d5-0e781c3193dc/collection/54340677-9bd819ee-7804-43df-abfb-0b90382fd0b4?action=share&source=collection_link&creator=54340677"
+	},
+	"item": [
+		{
+			"name": "booking retrieval GET",
+			"item": [
+				{
+					"name": "GET - API Health Check",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"pm.test(\"Response body is 'Created'\", function () {",
+									"    pm.expect(pm.response.text()).to.eql('Created');",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/ping",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"ping"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "POST - Create Day 12 Booking",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const response = pm.response.json();",
+									"",
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Booking ID is generated\", function () {",
+									"    pm.expect(response.bookingid).to.be.a(\"number\");",
+									"});",
+									"",
+									"pm.test(\"Booking details are returned\", function () {",
+									"    pm.expect(response.booking).to.be.an(\"object\");",
+									"});",
+									"",
+									"pm.environment.set(",
+									"    \"created_booking_id\",",
+									"    String(response.bookingid)",
+									");",
+									"",
+									"console.log(\"Created Booking ID:\", response.bookingid);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"firstname\": \"Day12\",\n    \"lastname\": \"Tester\",\n    \"totalprice\": 1500,\n    \"depositpaid\": true,\n    \"bookingdates\": {\n        \"checkin\": \"2026-12-29\",\n        \"checkout\": \"2026-12-31\"\n    },\n    \"additionalneeds\": \"Breakfast\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/booking",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"booking"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "PUT - Update Day 12 Booking",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const response = pm.response.json();",
+							"",
+							"pm.test(\"PUT returns 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Firstname is updated\", function () {",
+							"    pm.expect(response.firstname).to.eql(\"PutUpdated\");",
+							"});",
+							"",
+							"pm.test(\"Lastname is updated\", function () {",
+							"    pm.expect(response.lastname).to.eql(\"Day12Tester\");",
+							"});",
+							"",
+							"pm.test(\"Total price is updated\", function () {",
+							"    pm.expect(response.totalprice).to.eql(2500);",
+							"});",
+							"",
+							"pm.test(\"Deposit status is updated\", function () {",
+							"    pm.expect(response.depositpaid).to.eql(false);",
+							"});",
+							"",
+							"pm.test(\"Booking dates are updated\", function () {",
+							"    pm.expect(response.bookingdates.checkin).to.eql(\"2026-12-29\");",
+							"    pm.expect(response.bookingdates.checkout).to.eql(\"2026-12-31\");",
+							"});",
+							"",
+							"pm.test(\"Additional needs are updated\", function () {",
+							"    pm.expect(response.additionalneeds).to.eql(\"Lunch\");",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "password123",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "admin",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"firstname\": \"PutUpdated\",\n    \"lastname\": \"Day12Tester\",\n    \"totalprice\": 2500,\n    \"depositpaid\": false,\n    \"bookingdates\": {\n        \"checkin\": \"2026-12-29\",\n        \"checkout\": \"2026-12-31\"\n    },\n    \"additionalneeds\": \"Lunch\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/booking/{{created_booking_id}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"booking",
+						"{{created_booking_id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PATCH - Partial Update Day 12 Booking",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const response = pm.response.json();",
+							"",
+							"pm.test(\"PATCH returns 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Firstname is updated\", function () {",
+							"    pm.expect(response.firstname).to.eql(\"PatchRetest\");",
+							"});",
+							"",
+							"pm.test(\"Total price is updated\", function () {",
+							"    pm.expect(response.totalprice).to.eql(4500);",
+							"});",
+							"",
+							"pm.test(\"Lastname is present\", function () {",
+							"    pm.expect(response.lastname).to.be.a(\"string\").and.not.empty;",
+							"});",
+							"",
+							"pm.test(\"Deposit status is valid\", function () {",
+							"    pm.expect(response.depositpaid).to.be.a(\"boolean\");",
+							"});",
+							"",
+							"pm.test(\"Booking dates are present\", function () {",
+							"    pm.expect(response.bookingdates).to.be.an(\"object\");",
+							"});",
+							"",
+							"pm.test(\"Additional needs field exists\", function () {",
+							"    pm.expect(response).to.have.property(\"additionalneeds\");",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "password123",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "admin",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PATCH",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"firstname\": \"PatchRetest\",\n    \"totalprice\": 4500\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/booking/{{created_booking_id}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"booking",
+						"{{created_booking_id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET - Retrieve Day 12 Booking",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const response = pm.response.json();",
+							"",
+							"pm.test(\"GET returns 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"PATCH firstname is saved\", function () {",
+							"    pm.expect(response.firstname).to.eql(\"PatchRetest\");",
+							"});",
+							"",
+							"pm.test(\"PATCH total price is saved\", function () {",
+							"    pm.expect(response.totalprice).to.eql(4500);",
+							"});",
+							"",
+							"pm.test(\"Lastname is present\", function () {",
+							"    pm.expect(response.lastname).to.be.a(\"string\").and.not.empty;",
+							"});",
+							"",
+							"pm.test(\"Deposit status is valid\", function () {",
+							"    pm.expect(response.depositpaid).to.be.a(\"boolean\");",
+							"});",
+							"",
+							"pm.test(\"Booking dates are valid\", function () {",
+							"    pm.expect(response.bookingdates).to.be.an(\"object\");",
+							"    pm.expect(response.bookingdates.checkin).to.be.a(\"string\");",
+							"    pm.expect(response.bookingdates.checkout).to.be.a(\"string\");",
+							"});",
+							"",
+							"pm.test(\"Additional needs field exists\", function () {",
+							"    pm.expect(response).to.have.property(\"additionalneeds\");",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/booking/{{created_booking_id}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"booking",
+						"{{created_booking_id}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": ""
+		}
+	]
+}

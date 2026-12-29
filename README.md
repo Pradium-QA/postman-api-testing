@@ -1,4 +1,5 @@
-REST API Testing and Automation with Postman
+**REST API Testing and Automation with Postman**
+
 Project Overview
 This repository documents a hands-on REST API testing and automation project using Postman, Newman, JavaScript, and GitHub Actions.
 

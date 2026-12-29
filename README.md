@@ -81,9 +81,9 @@ response accuracy and business logic.
 - [x] Dynamic Test Data Generation
 - [x] API Chaining
 - [x] Data-Driven Testing
-- [ ] Newman CLI Integration
-- [ ] HTML Execution Reports
-- [ ] CI/CD Integration
+- [x] Newman CLI Integration
+- [x] HTML Execution Reports
+- [x] CI/CD Integration
 
 ## Expected Deliverables
 

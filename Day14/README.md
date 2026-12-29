@@ -34,14 +34,24 @@ npm install -g newman-reporter-htmlextra
 ```
 
 Executed the Day 12 Restful Booker collection:
+### Execution Results
 
-```bash
-newman run "Day 12 – Restart- Restful Booker API Testing.postman_collection.json" \
--e "Restful Booker QA Environment.postman_environment.json" \
---env-var "base_url=https://restful-booker.herokuapp.com" \
--r cli,htmlextra \
---reporter-htmlextra-export "Day14/Day14_Newman_Report.html"
-```
+| Metric | Result |
+|---|---:|
+| Iterations | 1 |
+| Requests Executed | 5 |
+| Test Scripts | 10 |
+| Pre-request Scripts | 5 |
+| Assertions Passed | 26 |
+| Assertions Failed | 0 |
+| Total Execution Time | 400 ms |
+| Average Response Time | 60 ms |
+
+**Workflow Status:** Successful
+
+**HTML Report:** Generated and uploaded successfully as the `Newman-HTML-Report` GitHub Actions artifact.
+
+**Final Result:** All 26 assertions passed with zero failures.
 
 ### Learning Outcome
 Generated an HTML report containing request execution details, response information, assertion results, and test summaries.
